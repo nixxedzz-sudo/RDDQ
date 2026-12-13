@@ -1,0 +1,560 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #140905;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #fff3dc;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================
+   MENU CINEMATOGRÁFICO
+   ========================================== */
+#menu-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.menu-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(24px, 6vw, 80px);
+  background:
+    linear-gradient(90deg, rgba(14, 6, 3, 0.88) 0%, rgba(14, 6, 3, 0.5) 48%, rgba(14, 6, 3, 0.1) 100%),
+    linear-gradient(180deg, rgba(10, 4, 2, 0.35) 0%, rgba(10, 4, 2, 0.65) 100%);
+}
+
+.menu-hero-panel {
+  width: 100%;
+  max-width: 440px;
+  padding: 30px 28px;
+  border-radius: 16px;
+  background: linear-gradient(165deg, rgba(38, 17, 8, 0.86), rgba(18, 8, 4, 0.92));
+  border: 1px solid rgba(242, 185, 106, 0.38);
+  border-left: 4px solid #e68a35;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 224, 175, 0.16);
+  backdrop-filter: blur(6px);
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: #f2b468;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.game-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 0.98;
+  letter-spacing: 2px;
+  color: #ffebd0;
+  text-shadow: 0 6px 22px rgba(0, 0, 0, 0.85), 0 0 28px rgba(235, 128, 42, 0.25);
+}
+
+.title-rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  color: #e69e4c;
+  font-size: 12px;
+}
+
+.title-rule::before,
+.title-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(230, 158, 76, 0.65), rgba(230, 158, 76, 0.05));
+}
+
+.title-rule::after {
+  background: linear-gradient(270deg, rgba(230, 158, 76, 0.65), rgba(230, 158, 76, 0.05));
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #e3c49b;
+  margin-bottom: 22px;
+  line-height: 1.55;
+}
+
+.menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.btn {
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 10px;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+}
+
+.btn:hover {
+  transform: translateX(3px);
+  filter: brightness(1.1);
+}
+
+.btn:active {
+  transform: translateX(1px) scale(0.99);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #e2802d, #9e4711);
+  color: #fff7e8;
+  border: 1.5px solid #f7be79;
+  box-shadow: 0 8px 22px rgba(158, 71, 17, 0.5);
+}
+
+.btn-secondary {
+  background: rgba(68, 34, 15, 0.85);
+  color: #ffe3b5;
+  border: 1.5px solid rgba(235, 176, 102, 0.42);
+}
+
+.controls-panel {
+  margin-top: 16px;
+  padding: 15px;
+  border-radius: 10px;
+  background: rgba(18, 8, 4, 0.9);
+  border: 1px solid rgba(235, 176, 102, 0.3);
+}
+
+.controls-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.controls-header h2 {
+  font-size: 15px;
+  color: #ffd99b;
+}
+
+.btn-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid rgba(235, 176, 102, 0.35);
+  background: rgba(88, 45, 21, 0.7);
+  color: #ffe6b8;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.controls-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+}
+
+.controls-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 224, 178, 0.1);
+}
+
+.controls-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.controls-list strong {
+  color: #ffc878;
+  font-weight: 700;
+}
+
+/* ==========================================
+   TELA DO JOGO + HUD "DE JOGO DE VERDADE"
+   ========================================== */
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud-top {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.hud-left-cluster {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hud-row-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(48, 22, 10, 0.92), rgba(28, 12, 6, 0.92));
+  border: 1.5px solid rgba(242, 186, 112, 0.5);
+  color: #ffe7bd;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 226, 170, 0.18);
+  width: fit-content;
+}
+
+.pill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(242, 186, 112, 0.16);
+  border: 1px solid rgba(242, 186, 112, 0.35);
+  font-size: 13px;
+}
+
+.hud-time {
+  color: #ffd58a;
+}
+
+/* Mostrador de relógio circular */
+.clock-dial {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #4a2a12, #24100a 70%);
+  border: 1.5px solid rgba(242, 186, 112, 0.55);
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+.clock-hand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 9px;
+  margin-left: -1px;
+  background: #ffd58a;
+  border-radius: 2px;
+  transform-origin: 50% 100%;
+  transform: rotate(180deg);
+  box-shadow: 0 0 4px rgba(255, 213, 138, 0.8);
+}
+
+.vitals-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(44, 20, 9, 0.9), rgba(26, 12, 6, 0.9));
+  border: 1.5px solid rgba(242, 186, 112, 0.42);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 226, 170, 0.14);
+  min-width: 216px;
+}
+
+.vital-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 32px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vital-track {
+  position: relative;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.7);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.vital-fill {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  transition: width 0.12s linear;
+  overflow: hidden;
+}
+
+.vital-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 50% 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+}
+
+.hp-fill {
+  background: linear-gradient(90deg, #a61e1e, #ff595e);
+}
+
+.stamina-fill {
+  background: linear-gradient(90deg, #c96a12, #ffd166);
+}
+
+.vital-fill.low {
+  animation: lowPulse 0.7s ease-in-out infinite;
+}
+
+@keyframes lowPulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.7); }
+}
+
+.vital-value {
+  text-align: right;
+  color: #ffe8c2;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Vinheta de dano */
+#vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(122, 10, 10, 0.55) 100%);
+}
+
+/* ==========================================
+   MINIMAPA
+   ========================================== */
+.minimap-wrapper {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  width: 182px;
+  height: 182px;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 12;
+  background: #2b150a;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 0 3px #3d2010;
+  pointer-events: none;
+}
+
+#minimap-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+}
+
+.minimap-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 4px solid #d4984a;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.72), inset 0 0 0 2px #593215;
+  pointer-events: none;
+}
+
+.minimap-ticks {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-conic-gradient(rgba(255, 226, 170, 0.5) 0deg 1.2deg, rgba(0, 0, 0, 0) 1.2deg 30deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 88%, #000 89% 100%);
+  mask: radial-gradient(circle, transparent 0 88%, #000 89% 100%);
+}
+
+/* ==========================================
+   CONTROLES DE TOQUE
+   ========================================== */
+.touch-controls {
+  display: none;
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 14;
+  padding: 0 18px 22px;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+body.touch .touch-controls {
+  display: flex;
+}
+
+body.touch .minimap-wrapper {
+  transform: scale(0.72);
+  transform-origin: left bottom;
+}
+
+.touch-stick {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: rgba(30, 14, 7, 0.5);
+  border: 2px solid rgba(242, 186, 112, 0.4);
+  pointer-events: all;
+  touch-action: none;
+}
+
+.touch-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 226, 170, 0.5), rgba(120, 60, 25, 0.8));
+  border: 2px solid rgba(242, 186, 112, 0.6);
+}
+
+.touch-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 64px);
+  gap: 12px;
+  pointer-events: all;
+}
+
+.tbtn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  font-size: 24px;
+  background: rgba(30, 14, 7, 0.6);
+  border: 2px solid rgba(242, 186, 112, 0.5);
+  color: #ffe7bd;
+  touch-action: none;
+}
+
+.tbtn:active {
+  filter: brightness(1.4);
+}
+
+/* ==========================================
+   MORTE
+   ========================================== */
+.death-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #050302;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.65s ease;
+}
+
+.death-overlay.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.death-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.death-banner {
+  font-size: clamp(42px, 8vw, 78px);
+  font-weight: 900;
+  letter-spacing: 10px;
+  color: #c92a2a;
+  text-shadow: 0 0 28px rgba(201, 42, 42, 0.55), 0 6px 18px rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  transform: scale(0.82) translateY(10px);
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.death-banner.show {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.death-tip {
+  font-size: 15px;
+  color: rgba(255, 232, 192, 0.75);
+  letter-spacing: 1px;
+  opacity: 0;
+  transition: opacity 0.6s ease 0.4s;
+}
+
+.death-banner.show + .death-tip,
+.death-inner .death-tip.show {
+  opacity: 1;
+}
+
+.version-tag {
+  position: fixed;
+  right: 14px;
+  bottom: 10px;
+  z-index: 20;
+  font-size: 12px;
+  color: rgba(255, 232, 192, 0.72);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
