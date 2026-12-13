@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Red Dead Depention - v0.5</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- MENU PRINCIPAL / PAUSA (ESC) -->
+  <section id="menu-screen" class="screen">
+    <canvas id="menu-bg"></canvas>
+    <div class="menu-overlay">
+      <div class="menu-hero-panel">
+        <div class="eyebrow">FRONTIER • WEST EDITION</div>
+        <h1 class="game-title">RED DEAD<br />DEPENTION</h1>
+        <div class="title-rule"><span>✦</span></div>
+        <p class="subtitle">
+          Atravesse as trilhas de poeira, sobreviva ao ciclo do dia e da noite e cuide da sua montaria.
+        </p>
+        <div class="menu-actions">
+          <button id="play-btn" class="btn btn-primary">Jogar</button>
+          <button id="controls-btn" class="btn btn-secondary">Controles</button>
+        </div>
+        <div id="controls-panel" class="controls-panel hidden">
+          <div class="controls-header">
+            <h2>Controles</h2>
+            <button id="close-controls-btn" class="btn-icon" aria-label="Fechar controles">✕</button>
+          </div>
+          <ul class="controls-list">
+            <li><span>Mover</span><strong>WASD / Setas</strong></li>
+            <li><span>Correr / Galopar</span><strong>Shift</strong></li>
+            <li><span>Montar / Desmontar</span><strong>Espaço / E</strong></li>
+            <li><span>Chamar Cavalo</span><strong>F</strong></li>
+            <li><span>Acender / Reavivar Fogueira</span><strong>Y</strong></li>
+            <li><span>Menu / Pausar</span><strong>ESC</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA DO JOGO -->
+  <section id="game-screen" class="screen hidden">
+    <canvas id="game-canvas"></canvas>
+
+    <div class="hud-top">
+      <div class="hud-left-cluster">
+        <div class="hud-row-badges">
+          <div id="status-badge" class="hud-pill"><span class="pill-icon" id="status-icon">🤠</span><span id="status-text">A pé</span></div>
+          <div class="hud-pill hud-time">
+            <div class="clock-dial"><div id="clock-hand" class="clock-hand"></div></div>
+            <span class="pill-icon" id="time-icon">☀️</span>
+            <span id="time-text">Dia • 12:00</span>
+          </div>
+        </div>
+        <div class="vitals-box">
+          <div class="vital-row">
+            <span class="vital-label">❤️ Vida</span>
+            <div class="vital-track"><div id="hp-bar-fill" class="vital-fill hp-fill"></div></div>
+            <span id="hp-text" class="vital-value">100</span>
+          </div>
+          <div class="vital-row">
+            <span class="vital-label">⚡ Stamina</span>
+            <div class="vital-track"><div id="stamina-bar-fill" class="vital-fill stamina-fill"></div></div>
+            <span id="stamina-text" class="vital-value">100</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="vignette"></div>
+
+    <div class="minimap-wrapper">
+      <canvas id="minimap-canvas"></canvas>
+      <div class="minimap-ring"></div>
+      <div class="minimap-ticks"></div>
+    </div>
+
+    <!-- CONTROLES DE TOQUE (mobile) -->
+    <div id="touch-controls" class="touch-controls">
+      <div id="touch-stick" class="touch-stick"><div id="touch-knob" class="touch-knob"></div></div>
+      <div class="touch-buttons">
+        <button id="tb-sprint" class="tbtn" aria-label="Correr">🏃</button>
+        <button id="tb-mount" class="tbtn" aria-label="Montar">🐎</button>
+        <button id="tb-whistle" class="tbtn" aria-label="Chamar">📣</button>
+        <button id="tb-fire" class="tbtn" aria-label="Fogueira">🔥</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERLAY DE MORTE -->
+  <div id="death-overlay" class="death-overlay hidden">
+    <div class="death-inner">
+      <div id="death-banner" class="death-banner">VOCÊ MORREU</div>
+      <div id="death-tip" class="death-tip">O Oeste não perdoa... você acordará em casa.</div>
+    </div>
+  </div>
+
+  <div class="version-tag">Versão 0.5</div>
+
+  <script src="world-data.js"></script>
+  <script src="game.js"></script>
+  <script src="render.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
